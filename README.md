@@ -50,3 +50,7 @@ While it's on, you can check the assertion with:
 ```sh
 pmset -g assertions | grep "Caffeinate menu bar app"
 ```
+
+## License
+
+[MIT](LICENSE) © Carpe Diem Creations
