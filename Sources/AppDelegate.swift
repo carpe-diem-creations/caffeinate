@@ -66,7 +66,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let button = statusItem.button else { return }
         let on = assertion.isHeld
         let image = NSImage(systemSymbolName: on ? "cup.and.saucer.fill" : "cup.and.saucer",
-                            accessibilityDescription: on ? "Caffeinate on" : "Caffeinate off")
+                            accessibilityDescription: on ? "Caffeinate on" : "Caffeinate off")?
+            // Unconfigured symbols render at ~13pt, smaller than system menu bar icons.
+            .withSymbolConfiguration(.init(pointSize: 16, weight: .regular))
         image?.isTemplate = true
         button.image = image
         if on {
